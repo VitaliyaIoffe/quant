@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Statistical Arbitrage in Cryptocurrencies — Metrics Report</title>
+  <style>
+    body { font-family: Georgia, "Times New Roman", serif; margin: 2rem auto; max-width: 960px; color: #1a1a1a; }
+    h1, h2 { font-family: "Helvetica Neue", Arial, sans-serif; }
+    .meta { color: #555; margin-bottom: 1.5rem; }
+    table.metrics { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.92rem; }
+    table.metrics th, table.metrics td { border-bottom: 1px solid #ddd; padding: 0.45rem 0.55rem; text-align: right; }
+    table.metrics th:first-child, table.metrics td:first-child { text-align: left; }
+    img { max-width: 100%; height: auto; border: 1px solid #eee; }
+    figcaption { color: #666; font-size: 0.85rem; margin-top: 0.25rem; }
+  </style>
+</head>
+<body>
+  <h1>Statistical Arbitrage in Cryptocurrencies — Metrics Report</h1>
+  <div class="meta">
+    Symbol: <strong>BTC/USDT</strong> · Timeframe: <strong>1h</strong> ·
+    Cost assumption: <strong>20 bps</strong> (fee + slippage) ·
+    Generated: 2026-08-21 13:35 UTC
+  </div>
+  <h2>Performance metrics</h2>
+  <p>Returns, volatility, Sharpe, max drawdown, alpha and beta versus buy-and-hold.</p>
+  <table class="dataframe metrics">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>total_return</th>
+      <th>ann_return</th>
+      <th>ann_vol</th>
+      <th>sharpe</th>
+      <th>max_drawdown</th>
+      <th>alpha</th>
+      <th>beta</th>
+      <th>n_trades</th>
+      <th>avg_turnover</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>buy_and_hold</th>
+      <td>19.49%</td>
+      <td>403.74%</td>
+      <td>33.98%</td>
+      <td>11.88</td>
+      <td>-6.45%</td>
+      <td>0.00%</td>
+      <td>1.00</td>
+      <td>1</td>
+      <td>0.001</td>
+    </tr>
+    <tr>
+      <th>momentum_L48_full</th>
+      <td>10.15%</td>
+      <td>147.01%</td>
+      <td>34.11%</td>
+      <td>4.31</td>
+      <td>-11.56%</td>
+      <td>25.45%</td>
+      <td>0.42</td>
+      <td>32</td>
+      <td>0.063</td>
+    </tr>
+    <tr>
+      <th>ensemble_075_025_full</th>
+      <td>10.15%</td>
+      <td>147.01%</td>
+      <td>34.11%</td>
+      <td>4.31</td>
+      <td>-11.56%</td>
+      <td>25.45%</td>
+      <td>0.42</td>
+      <td>32</td>
+      <td>0.063</td>
+    </tr>
+    <tr>
+      <th>momentum_holdout_IS</th>
+      <td>-3.18%</td>
+      <td>-30.61%</td>
+      <td>28.04%</td>
+      <td>-1.09</td>
+      <td>-7.58%</td>
+      <td>-30.39%</td>
+      <td>-0.02</td>
+      <td>18</td>
+      <td>0.050</td>
+    </tr>
+    <tr>
+      <th>momentum_holdout_OOS</th>
+      <td>13.61%</td>
+      <td>4489.37%</td>
+      <td>45.05%</td>
+      <td>99.64</td>
+      <td>-6.10%</td>
+      <td>-23.35%</td>
+      <td>0.82</td>
+      <td>15</td>
+      <td>0.097</td>
+    </tr>
+    <tr>
+      <th>momentum_walkforward_OOS</th>
+      <td>-5.75%</td>
+      <td>-78.15%</td>
+      <td>21.90%</td>
+      <td>-3.57</td>
+      <td>-7.23%</td>
+      <td>-78.15%</td>
+      <td>0.00</td>
+      <td>0</td>
+      <td>0.000</td>
+    </tr>
+    <tr>
+      <th>ensemble_walkforward_OOS</th>
+      <td>-5.51%</td>
+      <td>-76.93%</td>
+      <td>15.02%</td>
+      <td>-5.12</td>
+      <td>-6.34%</td>
+      <td>-76.93%</td>
+      <td>0.00</td>
+      <td>0</td>
+      <td>0.000</td>
+    </tr>
+  </tbody>
+</table>
+  <h2>Notes</h2>
+  <ul>
+    <li>Costs: course assumption of 7 bps fee + 13 bps slippage = 20 bps round-turn proxy per turnover.</li>
+<li>Momentum L48 is the primary candidate from in-sample tournament work.</li>
+<li>Ensemble defaults: 0.75 momentum / 0.25 quiet_burst / 0.0 reversal.</li>
+<li>Walk-forward folds: momentum=2, ensemble=2 (train=500, test=168).</li>
+<li>Short OOS windows inflate annualized Sharpe; prefer stitched walk-forward total return and max DD.</li>
+<li>Paper-only execution; live trading is blocked by the control plane.</li>
+  </ul>
+  <h2>Figures</h2>
+  <figure><img src="assets/ensemble_weight_heatmap.png" alt="ensemble_weight_heatmap"/><figcaption>ensemble_weight_heatmap</figcaption></figure>
+<figure><img src="assets/equity_full.png" alt="equity_full"/><figcaption>equity_full</figcaption></figure>
+<figure><img src="assets/strategy_performance.png" alt="strategy_performance"/><figcaption>strategy_performance</figcaption></figure>
+<figure><img src="assets/walkforward_fold_sharpe.png" alt="walkforward_fold_sharpe"/><figcaption>walkforward_fold_sharpe</figcaption></figure>
+<figure><img src="assets/walkforward_oos.png" alt="walkforward_oos"/><figcaption>walkforward_oos</figcaption></figure>
+</body>
+</html>

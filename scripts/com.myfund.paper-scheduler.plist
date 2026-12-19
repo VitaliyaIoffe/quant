@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.myfund.paper-scheduler</string>
+  <key>WorkingDirectory</key>
+  <string>/Users/vitaliiaioffe/PycharmProjects/my-fund</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/vitaliiaioffe/PycharmProjects/my-fund/.venv/bin/python</string>
+    <string>/Users/vitaliiaioffe/PycharmProjects/my-fund/scripts/crypto_08_paper_scheduler.py</string>
+  </array>
+  <key>StartInterval</key>
+  <integer>3600</integer>
+  <key>StandardOutPath</key>
+  <string>/Users/vitaliiaioffe/PycharmProjects/my-fund/data/scheduler.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/vitaliiaioffe/PycharmProjects/my-fund/data/scheduler.err.log</string>
+  <key>RunAtLoad</key>
+  <true/>
+</dict>
+</plist>

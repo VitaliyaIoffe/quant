@@ -1,0 +1,14 @@
+{
+  "profile_id": "ensemble_btc_paper",
+  "broker_id": "crypto_paper",
+  "strategy_id": "ensemble",
+  "enabled": true,
+  "config": {
+    "symbol": "BTC/USDT",
+    "timeframe": "1h",
+    "position_notional": 1000,
+    "w_momentum": 0.75,
+    "w_quiet_burst": 0.25,
+    "w_reversal": 0.0
+  }
+}

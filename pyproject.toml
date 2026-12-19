@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "my-fund"
+version = "0.1.0"
+description = "Paper-first quant trading pipeline (crypto + IBKR)"
+requires-python = ">=3.11"
+dependencies = [
+  "ib_async>=2.0.1",
+  "ccxt>=4.4.0",
+  "pandas>=2.2.0",
+  "python-dotenv>=1.0.0",
+  "streamlit>=1.38.0",
+  "plotly>=5.24.0",
+  "matplotlib>=3.8.0",
+  "jupyter>=1.0.0",
+  "ipykernel>=6.29.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["trading*"]

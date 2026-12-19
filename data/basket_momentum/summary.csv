@@ -1,0 +1,2 @@
+gate,gate_passed,oos_sharpe,oos_total_return,oos_cost_sum,ew_pit_bh_oos_sharpe,hindsight10_oos_sharpe,pit_fixed_original_oos_sharpe,n_folds,n_coins,universe_n,note
+0.3,False,-0.2105155183143558,-0.9011103847015066,0.46753283199311807,-0.010580907381770574,0.9134892120177532,-0.18231095203900144,8,508,20,USD volume proxy for market cap; delisted-from-Binance names still missing

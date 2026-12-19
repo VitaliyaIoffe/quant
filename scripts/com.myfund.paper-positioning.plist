@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.myfund.paper-positioning</string>
+  <key>WorkingDirectory</key>
+  <string>/Users/vitaliiaioffe/PycharmProjects/my-fund</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/vitaliiaioffe/PycharmProjects/my-fund/.venv/bin/python</string>
+    <string>/Users/vitaliiaioffe/PycharmProjects/my-fund/scripts/paper_03_positioning.py</string>
+  </array>
+  <!-- daily at 00:20 local time (this Mac runs on UTC), right after the daily bar closes -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key><integer>0</integer>
+    <key>Minute</key><integer>20</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>/Users/vitaliiaioffe/PycharmProjects/my-fund/data/paper/positioning.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/vitaliiaioffe/PycharmProjects/my-fund/data/paper/positioning.err.log</string>
+</dict>
+</plist>

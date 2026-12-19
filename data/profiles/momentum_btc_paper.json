@@ -1,0 +1,12 @@
+{
+  "profile_id": "momentum_btc_paper",
+  "broker_id": "crypto_paper",
+  "strategy_id": "momentum",
+  "enabled": true,
+  "config": {
+    "symbol": "BTC/USDT",
+    "timeframe": "1h",
+    "lookback": 48,
+    "position_notional": 1000
+  }
+}
